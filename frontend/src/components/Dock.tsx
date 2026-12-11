@@ -7,7 +7,7 @@ import { ProvList } from './Prov'
 
 const spring = { type: 'spring' as const, duration: 0.45, bounce: 0.1 }
 // The baseline has no agent of its own: options planned from it come from Litmus.
-const speaker = (s: Star | undefined) => (!s || !s.parent_id ? 'Litmus' : agentName(s))
+const speaker = (s: Star | undefined) => (!s || !s.parent_id ? 'Auditor' : agentName(s))
 const panel = 'mx-auto w-full max-w-[920px] rounded-xl border border-rule bg-surface p-3 shadow-[0_1px_2px_rgb(21_24_28/0.06),0_12px_32px_rgb(21_24_28/0.10)]'
 
 function QuestionCard({ q }: { q: Question }) {

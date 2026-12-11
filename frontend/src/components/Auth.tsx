@@ -71,7 +71,7 @@ export function Signup() {
       )}
       {step === 1 && (
         <div className="mt-6 space-y-4">
-          <p className="m-0 text-muted">Litmus reads the highlights and notes in your Papiers library.</p>
+          <p className="m-0 text-muted">Claim Evidence Auditor reads the highlights and notes in your Papiers library.</p>
           <ul className="m-0 list-none space-y-1.5 p-0 text-[13.5px]">
             {documents.map((d) => <li key={d.id} className="flex justify-between gap-3 border-b border-rule pb-1.5"><span className="truncate">{d.title}</span><span className="num shrink-0 text-muted">{d.highlight_count} {d.highlight_count === 1 ? "highlight" : "highlights"}</span></li>)}
           </ul>

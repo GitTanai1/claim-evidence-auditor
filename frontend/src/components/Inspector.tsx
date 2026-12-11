@@ -172,12 +172,12 @@ function Story() {
   const pending = flying && !thought.landed // the newest answer stays hidden until the pearl lands on it
   if (!turns.length && !busy) return null
   return (
-    <section aria-label="Conversation with Litmus" className="flex flex-col gap-3">
+    <section aria-label="Conversation with Claim Evidence Auditor" className="flex flex-col gap-3">
       {turns.map((t, i) => t.role === 'human'
         ? <p key={i} className="msg-human">{t.text}</p>
         : <LitmusMessage key={i} text={t.text} provenance={t.provenance} papers={t.papers} pending={pending && i === turns.length - 1} />)}
       {busy && !flying && (
-        <div className="flex items-start gap-2" aria-live="polite" aria-label="Litmus is thinking">
+        <div className="flex items-start gap-2" aria-live="polite" aria-label="Claim Evidence Auditor is thinking">
           <Face /><div className="msg-litmus thinking"><Whimsy lead={turns.at(-1)?.text === AUTORESEARCH ? 'Searching arXiv' : 'Thinking'} className="thinking-text" /></div>
         </div>
       )}
@@ -235,7 +235,7 @@ function AskBar() {
     return () => clearTimeout(timer)
   }, [key]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <motion.section data-scene-obstacle aria-label="Ask Litmus" className={`${CARD} flex min-h-0 flex-1 flex-col gap-2 overflow-hidden p-3`}
+    <motion.section data-scene-obstacle aria-label="Ask Claim Evidence Auditor" className={`${CARD} flex min-h-0 flex-1 flex-col gap-2 overflow-hidden p-3`}
       initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8, transition: { duration: 0.15 } }} transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}>
       <SceneBackdrop seed={LITMUS_FACETS} className="card-facets" />
       <div className="flex items-center gap-2">
@@ -254,8 +254,8 @@ function AskBar() {
         </div>
       )}
       <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); send(draft, e.currentTarget.querySelector('input')!) }}>
-        <label className="sr-only" htmlFor="ask-litmus">Ask Litmus</label>
-        <input id="ask-litmus" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Ask Litmus" className="field min-w-0 flex-1" />
+        <label className="sr-only" htmlFor="ask-litmus">Ask the auditor</label>
+        <input id="ask-litmus" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Ask the auditor" className="field min-w-0 flex-1" />
         <button className="btn btn-primary" disabled={!draft.trim() || busy}>Ask</button>
       </form>
     </motion.section>
@@ -312,14 +312,14 @@ export function Inspector({ floating }: { floating: boolean }) {
     return (
       <div className={column}>
         <div className="flex min-h-0 flex-1 flex-col justify-end"><StartBubble /></div>
-        <img src="/litmus-face.svg" alt="Litmus" width={44} height={44} className="self-end rounded-full border border-rule bg-surface p-1 shadow-[0_8px_24px_-10px_rgba(43,58,82,0.3)]" />
+        <img src="/litmus-face.svg" alt="Claim Evidence Auditor" width={44} height={44} className="self-end rounded-full border border-rule bg-surface p-1 shadow-[0_8px_24px_-10px_rgba(43,58,82,0.3)]" />
       </div>
     )
   }
   return (
     <div className={column}>
       <div role="tablist" aria-label="Right panel" className="marble-edge flex shrink-0 gap-1 rounded-full border border-rule bg-surface p-1">
-        {([['Results', false], ['Litmus chat', true]] as const).map(([label, chat]) => (
+        {([['Results', false], ['Auditor chat', true]] as const).map(([label, chat]) => (
           <button key={label} role="tab" aria-selected={chatOpen === chat} onClick={() => set({ chatOpen: chat })}
             className={`flex h-8 flex-1 items-center justify-center gap-1.5 rounded-full text-[13px] font-medium transition-colors ${chatOpen === chat ? 'bg-ink text-surface' : 'text-muted hover:text-ink'}`}>
             {chat && <img src="/litmus-face.svg" alt="" width={18} height={18} />}{label}

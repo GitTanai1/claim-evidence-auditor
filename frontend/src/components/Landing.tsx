@@ -312,7 +312,7 @@ function PinnedStory({ main, hero, cta }: { main: RefObject<HTMLElement | null>;
   useMotionValueEvent(pos, 'change', (v) => setActive(Math.round(v)))
   const next = () => main.current?.scrollBy({ top: innerHeight, behavior: 'smooth' })
   return (
-    <section ref={ref} aria-label="How Litmus works" style={{ height: `${panels * 100}vh` }} className="relative -mt-[57px]">
+    <section ref={ref} aria-label="How Claim Evidence Auditor works" style={{ height: `${panels * 100}vh` }} className="relative -mt-[57px]">
       <div className="sticky top-0 h-screen overflow-hidden bg-[#eef2f7]">
         <motion.div className="absolute inset-0" style={{ x: sceneX }}>
           <LowPolyScene intro exit={exit} className="absolute inset-0 h-full w-full" />
@@ -339,7 +339,7 @@ function PinnedStory({ main, hero, cta }: { main: RefObject<HTMLElement | null>;
 
 function StackedStory({ cta }: { cta: ReactNode }) {
   return (
-    <section aria-label="How Litmus works" className="bg-paper">
+    <section aria-label="How Claim Evidence Auditor works" className="bg-paper">
       {SLIDES.map((s) => (
         <motion.div key={s.key} className="px-6 py-16" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.6, ease }}>
           <SlideBody s={s} cta={cta} />

@@ -100,8 +100,8 @@ export function Upload() {
             )
             : (
               <motion.form key="signin" {...rise} className="flex w-full flex-col items-center" onSubmit={(e) => { e.preventDefault(); void read('token') }}>
-                <h1 className="m-0 text-[clamp(28px,3.6vw,40px)] font-bold leading-[1.08] tracking-[-0.03em]">Sign in to Litmus</h1>
-                <p className="mb-0 mt-3 max-w-[36ch] text-[15px] leading-snug text-muted">Then connect your Papiers and tell Litmus what you are researching.</p>
+                <h1 className="m-0 text-[clamp(28px,3.6vw,40px)] font-bold leading-[1.08] tracking-[-0.03em]">Sign in to Claim Evidence Auditor</h1>
+                <p className="mb-0 mt-3 max-w-[36ch] text-[15px] leading-snug text-muted">Then connect your Papiers and tell the auditor what you are researching.</p>
                 <div className="mt-6 flex w-full flex-col gap-2">
                   <input type="email" autoComplete="off" aria-label="Email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" className="field h-11 text-[14px]" />
                   <input type="password" autoComplete="off" aria-label="Password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" className="field h-11 text-[14px]" />
