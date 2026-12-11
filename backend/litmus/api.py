@@ -120,7 +120,11 @@ _health: dict = {"at": 0.0}
 @app.get("/api/health")
 async def health():
     if time.monotonic() - _health["at"] > HEALTH_CACHE_SECONDS:
-        papiers_ok, llm_ok = await asyncio.gather(papiers_client.doctor(), llm.ok())
+        papiers_ok, llm_ok = await asyncio.gather(
+            papiers_client.doctor(), llm.ok(), return_exceptions=True
+        )
+        papiers_ok = papiers_ok if isinstance(papiers_ok, bool) else False
+        llm_ok = llm_ok if isinstance(llm_ok, bool) else False
         _health.update(at=time.monotonic(), papiers_ok=papiers_ok, llm_ok=llm_ok)
     return {"ok": True, "modal_warm": runner.is_warm(), "papiers_ok": _health["papiers_ok"],
             "llm_ok": _health["llm_ok"]}
